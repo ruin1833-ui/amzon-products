@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Recomendaciones</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: #fff;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        header p {
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* CATEGORIAS */
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .categories button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            background: #e0e0e0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .categories button.active,
+        .categories button:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        /* GRID */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 18px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            margin: 0 0 12px;
+            font-size: 1rem;
+        }
+
+        .card-content a {
+            display: inline-block;
+            padding: 10px 22px;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .card-content a:hover {
+            background: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mis Recomendaciones</h1>
+    <p>Productos útiles, virales y con buenas ofertas</p>
+</header>
+
+<div class="categories">
+    <button class="active" onclick="filterProducts('all')">Todos</button>
+    <button onclick="filterProducts('gaming')">Gaming</button>
+    <button onclick="filterProducts('deco')">Deco</button>
+    <button onclick="filterProducts('tech')">Tech</button>
+    <button onclick="filterProducts('ropa')">Ropa</button>
+</div>
+
+<section class="container">
+
+    <!-- GAMING -->
+    <div class="card gaming">
+        <img src="https://via.placeholder.com/400x300" alt="">
+        <div class="card-content">
+            <h3>Teclado Gaming RGB</h3>
+            <a href="#">Comprar</a>
+        </div>
+    </div>
+
+    <!-- DECO -->
+    <div class="card deco">
+        <img src="https://via.placeholder.com/400x300" alt="">
+        <div class="card-content">
+            <h3>Lámpara LED Decorativa</h3>
+            <a href="#">Ver oferta</a>
+        </div>
+    </div>
+
+    <!-- TECH -->
+    <div class="card tech">
+        <img src="https://via.placeholder.com/400x300" alt="">
+        <div class="card-content">
+            <h3>Soporte móvil magnético</h3>
+            <a href="#">Comprar</a>
+        </div>
+    </div>
+
+    <!-- ROPA -->
+    <div class="card ropa">
+        <img src="https://via.placeholder.com/400x300" alt="">
+        <div class="card-content">
+            <h3>Camiseta Oversize</h3>
+            <a href="#">Comprar ahora</a>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 · Enlaces de recomendación
+</footer>
+
+<script>
+    function filterProducts(category) {
+        const cards = document.querySelectorAll('.card');
+        const buttons = document.querySelectorAll('.categories button');
+
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        cards.forEach(card => {
+            card.classList.remove('hidden');
+
+            if (category !== 'all' && !card.classList.contains(category)) {
+                card.classList.add('hidden');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
